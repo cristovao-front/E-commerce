@@ -1,0 +1,49 @@
+DANIELA GARCIA COSMÉTICOS — SITE EDITÁVEL, RESPONSIVO E ÁREA ADMIN
+
+Estrutura da pasta daniela_garcia_site/:
+- index.html      -> página pública para clientes (sem links de administração)
+- dados.js        -> textos, contactos, categorias, cores e produtos editáveis
+- estilos.css     -> visual responsivo (todos os ecrãs) + modo claro/escuro/sistema
+- app.js          -> lógica dos filtros, pesquisa, tema e ampliação de fotos
+- editar.html     -> painel visual RESERVADO ao administrador (protegido por senha)
+- admin-acesso.js -> sal e hash SHA-256 da senha de administrador (nunca texto simples)
+- assets/         -> banner e fotografias dos produtos
+
+==========================================================
+ÁREA DO ADMINISTRADOR (editar.html)
+==========================================================
+- Os clientes NÃO veem nenhum link para o painel no site público.
+- O painel editar.html está bloqueado por senha (hash SHA-256 + sal aleatório).
+- Após 5 tentativas incorretas, o acesso fica bloqueado por 30 segundos.
+- A sessão encerra ao clicar em "Sair" ou ao fechar o separador.
+- Inclui <meta name="robots" content="noindex, nofollow"> para não aparecer no Google.
+
+COMO ALTERAR A SENHA:
+1. Entre em editar.html com a senha atual.
+2. Desça até "Segurança do Administrador".
+3. Escreva a nova senha (mínimo 8 caracteres) e confirme.
+4. Clique em "Gerar e descarregar admin-acesso.js".
+5. Substitua o ficheiro admin-acesso.js antigo na pasta daniela_garcia_site/.
+
+AVISO DE SEGURANÇA (IMPORTANTE):
+Como este site é estático (sem servidor/base de dados), a proteção em
+JavaScript impede acessos normais, mas NÃO substitui autenticação de
+servidor. Quando publicar o site na internet para clientes:
+- APAGUE editar.html e admin-acesso.js da cópia pública (envie só
+  index.html, dados.js, estilos.css, app.js e assets/).
+- Guarde editar.html e admin-acesso.js apenas consigo no computador.
+
+==========================================================
+COMO ADICIONAR NOVAS FOTOS
+==========================================================
+1. Copie a foto do novo produto para a pasta "assets/".
+2. Use um nome simples sem espaços nem acentos (ex.: meu-perfume.jpg).
+3. No campo Imagem (em editar.html ou dados.js), escreva: assets/meu-perfume.jpg
+
+==========================================================
+MODO CLARO / ESCURO / SISTEMA
+==========================================================
+No topo do site (ou dentro do menu no telemóvel):
+- Sol: Modo Claro
+- Ecrã: Modo do Sistema (segue automaticamente o telemóvel/PC)
+- Lua: Modo Escuro

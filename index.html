@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Daniela Garcia Cosméticos — perfumes importados, cuidados faciais e cosméticos em Luanda, Viana (Estalagem). Encomende diretamente pelo WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Daniela Garcia Cosméticos">
+  <meta property="og:description" content="Perfumes, cosméticos e cuidados de rosto com atendimento direto pelo WhatsApp em Luanda, Viana.">
+  <meta property="og:image" content="assets/identidade-daniela-garcia.png">
+  <meta name="theme-color" content="#f8eaed">
+  <title>Daniela Garcia Cosméticos — Perfumes &amp; Cuidados de Rosto</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f7e8eb'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23a57a43' stroke-width='2'/%3E%3Ctext x='32' y='40' text-anchor='middle' font-family='Georgia,serif' font-size='24' fill='%236d4b2a'%3EDG%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Aplica o tema guardado imediatamente (evita flash branco no modo escuro) -->
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem('dg-tema') || 'system';
+        var dark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme-mode', mode);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <div class="topbar" id="topbarText">
+    Beleza, cuidado e bons aromas para o seu dia a dia · Luanda, Viana (Estalagem)
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="#inicio" aria-label="Daniela Garcia Cosméticos — início">
+        <span class="nav-brand-mark" id="navBrandMark" aria-hidden="true">DG</span>
+        <span class="nav-brand-text" id="navBrandText">Daniela Garcia</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#produtos">Catálogo</a>
+        <a href="#como-encomendar">Como encomendar</a>
+        <a href="#contactos">Contactos</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Seletor de Tema: Claro / Sistema / Escuro -->
+        <div class="theme-switcher" role="group" aria-label="Escolher tema">
+          <button class="theme-btn" type="button" data-theme-option="light" title="Modo claro" aria-label="Modo claro" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button class="theme-btn" type="button" data-theme-option="system" title="Modo do sistema" aria-label="Seguir tema do sistema" aria-pressed="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </button>
+          <button class="theme-btn" type="button" data-theme-option="dark" title="Modo escuro" aria-label="Modo escuro" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+        </div>
+
+        <a class="nav-cta" id="navWhatsapp" href="https://wa.me/244955702262" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 6L0 24l6.3-1.6a11.9 11.9 0 0 0 5.7 1.4h.1c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4zM12 21.8h-.1a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 0 1-1.5-5.3C2.1 6.4 6.5 2 12 2a9.9 9.9 0 0 1 7 2.9 9.8 9.8 0 0 1 2.9 7c0 5.5-4.4 9.9-9.9 9.9zm5.4-7.4c-.3-.1-1.8-.9-2-.9s-.5-.2-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5c-.1-.2-.7-1.6-.9-2.2-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1.1 2.8 1.2 3 2.1 3.2 5.1 4.5c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4s.2-1.3.2-1.4-.3-.2-.6-.3z"/></svg>
+          <span class="nav-cta-label">WhatsApp</span>
+        </a>
+
+        <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Abrir menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu para telemóvel -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#inicio">Início</a>
+      <a href="#produtos">Catálogo de Produtos</a>
+      <a href="#como-encomendar">Como encomendar</a>
+      <a href="#contactos">Contactos</a>
+      <div class="mobile-theme-row">
+        <span>Aparência</span>
+        <div class="theme-switcher" role="group" aria-label="Escolher tema no telemóvel">
+          <button class="theme-btn" type="button" data-theme-option="light" title="Modo claro" aria-label="Modo claro" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button class="theme-btn" type="button" data-theme-option="system" title="Modo do sistema" aria-label="Seguir tema do sistema" aria-pressed="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </button>
+          <button class="theme-btn" type="button" data-theme-option="dark" title="Modo escuro" aria-label="Modo escuro" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-banner-wrap">
+          <img class="hero-banner" id="heroBanner" src="assets/identidade-daniela-garcia.png" alt="Daniela Garcia Cosméticos">
+        </div>
+        <div class="hero-copy">
+          <span class="eyebrow" id="heroEyebrow">Catálogo Oficial</span>
+          <h1 id="heroTitle">Cuide de si com elegância e bons aromas</h1>
+          <p id="heroSubtitle">Descubra a nossa seleção de perfumes e cuidados faciais. Escolha o seu favorito e faça a sua encomenda diretamente pelo WhatsApp.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" id="heroBtnCatalog" href="#produtos">Explorar catálogo</a>
+            <a class="btn btn-whatsapp" id="heroBtnWhatsapp" href="https://wa.me/244955702262" target="_blank" rel="noopener">Encomendar pelo WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destaques -->
+    <div class="container highlights">
+      <div class="highlights-grid" id="highlightsGrid"></div>
+    </div>
+
+    <!-- Catálogo -->
+    <section class="section" id="produtos" aria-labelledby="titulo-catalogo">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">A nossa seleção</span>
+          <h2 id="titulo-catalogo">Catálogo de Produtos</h2>
+          <p id="subtituloCatalogo">Clique numa fotografia para ampliar ou carregue no botão para encomendar ou consultar disponibilidade.</p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="filter-group" id="filterGroup" role="tablist" aria-label="Filtrar produtos por categoria"></div>
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input class="search-input" type="search" id="searchInput" placeholder="Pesquisar produto ou marca..." aria-label="Pesquisar produto ou marca">
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+
+        <div class="empty-state" id="emptyState">
+          Nenhum produto encontrado com essa pesquisa. Tente outro nome ou marca.
+        </div>
+      </div>
+    </section>
+
+    <!-- Como encomendar -->
+    <section class="section steps-section" id="como-encomendar" aria-labelledby="titulo-passos">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Simples e rápido</span>
+          <h2 id="titulo-passos">Como fazer a sua encomenda</h2>
+          <p id="subtituloPassos">Em apenas três passos combina o seu pedido diretamente connosco.</p>
+        </div>
+        <div class="steps-grid" id="stepsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Contactos -->
+    <section class="contact" id="contactos" aria-labelledby="titulo-contactos">
+      <div class="container">
+        <div class="contact-card">
+          <span class="eyebrow">Atendimento</span>
+          <h2 id="titulo-contactos">Fale connosco</h2>
+          <p id="textoContactos">Para encomendas, preços de perfumes ou recomendações personalizadas, entre em contacto diretamente com a Daniela Garcia Cosméticos.</p>
+          <div class="contact-links">
+            <a class="btn btn-whatsapp" id="contactWhatsapp" href="https://wa.me/244955702262" target="_blank" rel="noopener">WhatsApp: +244 955 70 2262</a>
+            <a class="btn btn-outline" id="contactInstagram" href="https://www.instagram.com/DanielaGarcia/" target="_blank" rel="noopener">Instagram @DanielaGarcia</a>
+            <a class="btn btn-outline" id="contactPhone" href="tel:+244955702262">Ligar agora</a>
+          </div>
+          <div class="location-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="locationText">Luanda, Viana, Estalagem</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© <span id="year"></span> <span id="copyrightName">Daniela Garcia Cosméticos</span> · Todos os direitos reservados.</div>
+  </footer>
+
+  <!-- Botão flutuante WhatsApp -->
+  <a class="fab-whatsapp" id="fabWhatsapp" href="https://wa.me/244955702262" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 6L0 24l6.3-1.6a11.9 11.9 0 0 0 5.7 1.4h.1c6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.5-8.4zM12 21.8h-.1a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 0 1-1.5-5.3C2.1 6.4 6.5 2 12 2a9.9 9.9 0 0 1 7 2.9 9.8 9.8 0 0 1 2.9 7c0 5.5-4.4 9.9-9.9 9.9zm5.4-7.4c-.3-.1-1.8-.9-2-.9s-.5-.2-.7.1-.8 1-.9 1.2-.3.2-.6.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.4-.5.3-.5v-.5c-.1-.2-.7-1.6-.9-2.2-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1.1 2.8 1.2 3 2.1 3.2 5.1 4.5c.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4s.2-1.3.2-1.4-.3-.2-.6-.3z"/></svg>
+  </a>
+
+  <!-- Lightbox para ampliar fotografias -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada do produto">
+    <button class="lightbox-close" type="button" id="lightboxClose" aria-label="Fechar pré-visualização">&times;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
+  <!-- Os seus dados editáveis + lógica do site -->
+  <script src="dados.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

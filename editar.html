@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="pt-AO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Área Reservada — Daniela Garcia Cosméticos</title>
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem('dg-tema') || 'system';
+        var dark = mode === 'dark' || (mode === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #fffaf7;
+      --surface: #ffffff;
+      --surface-alt: #f5ece9;
+      --ink: #3e2c21;
+      --ink-soft: #6e5b50;
+      --border: #e6d8d1;
+      --gold: #a57a43;
+      --gold-dark: #845e2f;
+      --green: #1e874f;
+      --red: #b43636;
+      --red-bg: #fdecec;
+      --warn-bg: #fdf5e7;
+      --warn-border: #ead2a6;
+      --warn-ink: #6e4e18;
+      --radius: 16px;
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --bg: #15110f;
+      --surface: #1f1916;
+      --surface-alt: #28201c;
+      --ink: #f2e8e2;
+      --ink-soft: #c7b8ae;
+      --border: #3a2f29;
+      --gold: #cfa569;
+      --gold-dark: #e3c190;
+      --green: #239659;
+      --red: #f19a9a;
+      --red-bg: #3d1f1f;
+      --warn-bg: #2e2416;
+      --warn-border: #5a4424;
+      --warn-ink: #f0cf93;
+      color-scheme: dark;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      line-height: 1.5;
+    }
+    .is-hidden { display: none !important; }
+
+    /* Ecrã de Login */
+    .auth-screen {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+    }
+    .auth-card {
+      width: min(430px, 100%);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 32px 24px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.12);
+      text-align: center;
+    }
+    .auth-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--gold-dark);
+    }
+    .auth-card h1 {
+      margin: 0 0 6px;
+      font-size: 1.38rem;
+      color: var(--ink);
+    }
+    .auth-sub {
+      margin: 0 0 22px;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+    .auth-form {
+      display: grid;
+      gap: 12px;
+      text-align: left;
+    }
+    .pw-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .pw-wrap input {
+      padding-right: 44px;
+    }
+    .pw-toggle {
+      position: absolute;
+      right: 6px;
+      width: 34px;
+      height: 34px;
+      border: 0;
+      background: transparent;
+      color: var(--ink-soft);
+      border-radius: 8px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .auth-error {
+      background: var(--red-bg);
+      color: var(--red);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+    }
+    .auth-back {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: var(--gold-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* Painel Editor */
+    .editor-shell { padding-bottom: 104px; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--gold-dark);
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    main {
+      max-width: 1040px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: grid;
+      gap: 20px;
+    }
+    .notice {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+    .notice strong { color: var(--ink); }
+    .notice-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-ink);
+    }
+    .notice-warn strong { color: var(--warn-ink); }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    section h2 {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      color: var(--gold-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .full { grid-column: 1 / -1; }
+    label {
+      display: grid;
+      gap: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="url"],
+    input[type="password"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.92rem;
+      min-height: 42px;
+    }
+    input[type="color"] {
+      width: 100%;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 3px;
+      cursor: pointer;
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      min-height: 42px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--green); border-color: var(--green); color: #fff; }
+    .btn-gold { background: var(--gold); border-color: var(--gold); color: #fff; }
+    :root[data-theme="dark"] .btn-gold { color: #1a1410; }
+    .btn-danger { background: var(--red-bg); border-color: transparent; color: var(--red); }
+    .btn-sm { padding: 6px 11px; min-height: 36px; font-size: 0.82rem; }
+    .item-list { display: grid; gap: 14px; }
+    .item-card {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 14px;
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+    .product-head {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .product-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .cat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .check-row input { width: 18px; height: 18px; }
+    .save-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
+    }
+    .toast {
+      position: fixed;
+      top: 72px;
+      right: 16px;
+      background: var(--green);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 60;
+    }
+    .toast.is-show { opacity: 1; }
+    @media (max-width: 680px) {
+      .grid-2, .grid-3, .cat-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ECRÃ DE AUTENTICAÇÃO DO ADMINISTRADOR -->
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="auth-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <h1>Área do Administrador</h1>
+      <p class="auth-sub">Introduza a senha de administrador para gerir o catálogo da Daniela Garcia Cosméticos.</p>
+      <form class="auth-form" id="loginForm" autocomplete="off">
+        <label>
+          Senha de acesso
+          <div class="pw-wrap">
+            <input type="password" id="passwordInput" placeholder="Digite a senha..." required>
+            <button class="pw-toggle" type="button" id="togglePwBtn" aria-label="Mostrar ou ocultar senha">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </label>
+        <div class="auth-error is-hidden" id="authError" role="alert"></div>
+        <button class="btn btn-gold" type="submit" id="loginBtn">Entrar no painel</button>
+      </form>
+      <a class="auth-back" href="index.html">← Voltar ao site</a>
+    </div>
+  </div>
+
+  <!-- PAINEL DE EDIÇÃO (visível apenas após autenticação) -->
+  <div class="editor-shell is-hidden" id="editorShell">
+    <header>
+      <div class="header-inner">
+        <div class="title">Painel Admin — Daniela Garcia Cosméticos</div>
+        <div class="actions">
+          <a class="btn btn-sm" href="index.html">Ver site</a>
+          <button class="btn btn-sm" type="button" id="toggleThemeBtn">Tema</button>
+          <button class="btn btn-danger btn-sm" type="button" id="logoutBtn">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="notice">
+        <strong>Como guardar as alterações do catálogo:</strong> faça as mudanças abaixo e clique em <strong>Descarregar dados.js</strong>. Depois substitua o ficheiro <code>dados.js</code> dentro da pasta <code>daniela_garcia_site/</code> e atualize o <code>index.html</code>.
+      </div>
+
+      <div class="notice notice-warn">
+        <strong>Aviso importante de segurança:</strong> como este site é estático (sem servidor/base de dados), a senha com hash SHA-256 bloqueia acessos normais no navegador, mas <strong>não substitui um servidor com autenticação real</strong>. Quando publicar o site online para clientes, recomenda-se manter <code>editar.html</code> e <code>admin-acesso.js</code> guardados apenas no seu computador.
+      </div>
+
+      <!-- Informações da loja -->
+      <section>
+        <h2>Informações da Loja</h2>
+        <div class="grid-2" id="lojaFields"></div>
+      </section>
+
+      <!-- Cores -->
+      <section>
+        <h2>Cores Principais</h2>
+        <div class="grid-2" id="coresFields"></div>
+      </section>
+
+      <!-- Categorias -->
+      <section>
+        <h2>
+          Categorias de Filtro
+          <button class="btn btn-gold btn-sm" type="button" id="addCategoryBtn">+ Adicionar categoria</button>
+        </h2>
+        <div class="item-list" id="categoriesList"></div>
+      </section>
+
+      <!-- Produtos -->
+      <section>
+        <h2>
+          Produtos (<span id="productCount">0</span>)
+          <button class="btn btn-gold btn-sm" type="button" id="addProductBtn">+ Adicionar produto</button>
+        </h2>
+        <div class="item-list" id="productsList"></div>
+      </section>
+
+      <!-- Segurança / Trocar senha do admin -->
+      <section>
+        <h2>Segurança do Administrador</h2>
+        <p style="margin:0 0 14px;font-size:0.88rem;color:var(--ink-soft);">
+          Defina uma nova senha (mínimo 8 caracteres). O site gera um novo sal aleatório e hash SHA-256 e descarrega o ficheiro <code>admin-acesso.js</code> para substituir na pasta.
+        </p>
+        <div class="grid-2">
+          <label>Nova senha<input type="password" id="newPass1" placeholder="Mínimo 8 caracteres" autocomplete="new-password"></label>
+          <label>Confirmar nova senha<input type="password" id="newPass2" placeholder="Repita a nova senha" autocomplete="new-password"></label>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <button class="btn btn-gold btn-sm" type="button" id="changePassBtn">Gerar e descarregar admin-acesso.js</button>
+          <span id="passStatus" style="font-size:0.84rem;color:var(--ink-soft);"></span>
+        </div>
+      </section>
+    </main>
+
+    <div class="save-bar">
+      <button class="btn btn-primary" type="button" id="downloadBtn">Descarregar dados.js</button>
+      <button class="btn" type="button" id="copyBtn">Copiar código</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Guardado!</div>
+
+  <script src="admin-acesso.js"></script>
+  <script src="dados.js"></script>
+  <script>
+    (function () {
+      const SESSION_KEY = 'dg-admin-sessao';
+      const LOCK_KEY = 'dg-admin-tentativas';
+      const MAX_ATTEMPTS = 5;
+      const LOCK_MS = 30000;
+
+      // ---------- SHA-256 (Web Crypto + fallback JS puro para file://) ----------
+      function sha256Fallback(ascii) {
+        function rightRotate(v, amount) { return (v >>> amount) | (v << (32 - amount)); }
+        const maxWord = Math.pow(2, 32);
+        const words = [];
+        const bytes = new TextEncoder().encode(ascii);
+        const bitLen = bytes.length * 8;
+        let hash = sha256Fallback.h = sha256Fallback.h || [];
+        let k = sha256Fallback.k = sha256Fallback.k || [];
+        let primeCounter = k.length;
+        const isComposite = {};
+        for (let candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+            hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
+        const padded = Array.from(bytes);
+        padded.push(0x80);
+        while ((padded.length % 64) !== 56) padded.push(0);
+        for (let i = 0; i < padded.length; i++) {
+          words[i >> 2] |= padded[i] << ((3 - (i % 4)) * 8);
+        }
+        words[words.length] = (bitLen / maxWord) | 0;
+        words[words.length] = bitLen | 0;
+        let H = hash.slice(0, 8);
+        for (let j = 0; j < words.length; j += 16) {
+          const w = words.slice(j, j + 16);
+          const oldH = H.slice();
+          for (let i = 0; i < 64; i++) {
+            if (i >= 16) {
+              const s0 = rightRotate(w[i - 15], 7) ^ rightRotate(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+              const s1 = rightRotate(w[i - 2], 17) ^ rightRotate(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+              w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+            }
+            const S1 = rightRotate(H[4], 6) ^ rightRotate(H[4], 11) ^ rightRotate(H[4], 25);
+            const ch = (H[4] & H[5]) ^ ((~H[4]) & H[6]);
+            const temp1 = (H[7] + S1 + ch + k[i] + (w[i] | 0)) | 0;
+            const S0 = rightRotate(H[0], 2) ^ rightRotate(H[0], 13) ^ rightRotate(H[0], 22);
+            const maj = (H[0] & H[1]) ^ (H[0] & H[2]) ^ (H[1] & H[2]);
+            const temp2 = (S0 + maj) | 0;
+            H = [(temp1 + temp2) | 0, H[0], H[1], H[2], (H[3] + temp1) | 0, H[4], H[5], H[6]];
+          }
+          for (let i = 0; i < 8; i++) H[i] = (H[i] + oldH[i]) | 0;
+        }
+        return H.map(v => (v >>> 0).toString(16).padStart(8, '0')).join('');
+      }
+
+      async function sha256Hex(text) {
+        if (window.crypto && window.crypto.subtle && window.isSecureContext) {
+          const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+          return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        return sha256Fallback(text);
+      }
+
+      function timingSafeEqual(a, b) {
+        if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) return false;
+        let diff = 0;
+        for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+        return diff === 0;
+      }
+
+      function randomSaltHex() {
+        const arr = new Uint8Array(16);
+        if (window.crypto && window.crypto.getRandomValues) {
+          window.crypto.getRandomValues(arr);
+        } else {
+          for (let i = 0; i < 16; i++) arr[i] = Math.floor(Math.random() * 256);
+        }
+        return Array.from(arr).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      function getLockState() {
+        try {
+          return JSON.parse(localStorage.getItem(LOCK_KEY) || '{"count":0,"until":0}');
+        } catch (_) {
+          return { count: 0, until: 0 };
+        }
+      }
+
+      function setLockState(state) {
+        try { localStorage.setItem(LOCK_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      // ---------- UI DE AUTENTICAÇÃO ----------
+      const authScreen = document.getElementById('authScreen');
+      const editorShell = document.getElementById('editorShell');
+      const loginForm = document.getElementById('loginForm');
+      const passwordInput = document.getElementById('passwordInput');
+      const authError = document.getElementById('authError');
+      const loginBtn = document.getElementById('loginBtn');
+      const togglePwBtn = document.getElementById('togglePwBtn');
+
+      let currentAuth = window.ADMIN_AUTH || null;
+      let editorInitialized = false;
+
+      function showAuthError(msg) {
+        authError.textContent = msg;
+        authError.classList.remove('is-hidden');
+      }
+
+      function clearAuthError() {
+        authError.classList.add('is-hidden');
+        authError.textContent = '';
+      }
+
+      function unlockEditor() {
+        authScreen.classList.add('is-hidden');
+        editorShell.classList.remove('is-hidden');
+        if (!editorInitialized) {
+          editorInitialized = true;
+          initEditor();
+        }
+      }
+
+      function lockEditor() {
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+        editorShell.classList.add('is-hidden');
+        authScreen.classList.remove('is-hidden');
+        passwordInput.value = '';
+        clearAuthError();
+      }
+
+      togglePwBtn.addEventListener('click', () => {
+        passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+      });
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        clearAuthError();
+
+        if (!currentAuth || !currentAuth.sal || !currentAuth.hash) {
+          showAuthError('Ficheiro admin-acesso.js não encontrado ou inválido.');
+          return;
+        }
+
+        const lock = getLockState();
+        const now = Date.now();
+        if (lock.until && now < lock.until) {
+          const secs = Math.ceil((lock.until - now) / 1000);
+          showAuthError('Demasiadas tentativas. Aguarde ' + secs + ' segundos.');
+          return;
+        }
+
+        loginBtn.disabled = true;
+        const candidate = await sha256Hex(currentAuth.sal + ':' + passwordInput.value);
+        loginBtn.disabled = false;
+
+        if (timingSafeEqual(candidate, currentAuth.hash)) {
+          setLockState({ count: 0, until: 0 });
+          try { sessionStorage.setItem(SESSION_KEY, currentAuth.hash); } catch (_) {}
+          unlockEditor();
+        } else {
+          const nextCount = (lock.count || 0) + 1;
+          if (nextCount >= MAX_ATTEMPTS) {
+            setLockState({ count: 0, until: now + LOCK_MS });
+            showAuthError('Senha incorreta. Acesso bloqueado temporariamente por 30 segundos.');
+          } else {
+            setLockState({ count: nextCount, until: 0 });
+            const left = MAX_ATTEMPTS - nextCount;
+            showAuthError('Senha incorreta. Restam ' + left + (left === 1 ? ' tentativa.' : ' tentativas.'));
+          }
+          passwordInput.value = '';
+          passwordInput.focus();
+        }
+      });
+
+      // Mantém sessão apenas enquanto o separador estiver aberto
+      try {
+        if (currentAuth && sessionStorage.getItem(SESSION_KEY) === currentAuth.hash) {
+          unlockEditor();
+        }
+      } catch (_) {}
+
+      // ---------- EDITOR (só inicializa depois de autenticado) ----------
+      function initEditor() {
+        const state = JSON.parse(JSON.stringify(window.SITE_DATA || { loja: {}, cores: {}, destaques: [], categorias: [], passos: [], produtos: [] }));
+
+        function toast(msg) {
+          const el = document.getElementById('toast');
+          el.textContent = msg;
+          el.classList.add('is-show');
+          clearTimeout(toast._t);
+          toast._t = setTimeout(() => el.classList.remove('is-show'), 2600);
+        }
+
+        function downloadTextFile(filename, content) {
+          const blob = new Blob([content], { type: 'application/javascript;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', lockEditor);
+
+        document.getElementById('toggleThemeBtn').addEventListener('click', () => {
+          const current = localStorage.getItem('dg-tema') || 'system';
+          const next = current === 'light' ? 'dark' : current === 'dark' ? 'system' : 'light';
+          localStorage.setItem('dg-tema', next);
+          const dark = next === 'dark' || (next === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+          toast('Tema: ' + (next === 'light' ? 'Claro' : next === 'dark' ? 'Escuro' : 'Sistema'));
+        });
+
+        const lojaConfig = [
+          ['nome', 'Nome completo da loja', 'text'],
+          ['nomeCurto', 'Nome curto (barra superior)', 'text'],
+          ['monograma', 'Monograma (ex.: DG)', 'text'],
+          ['localizacao', 'Localização', 'text'],
+          ['whatsappNumero', 'WhatsApp (só números, ex.: 244955702262)', 'text'],
+          ['whatsappExibicao', 'WhatsApp visível no site', 'text'],
+          ['instagramUsuario', 'Instagram (ex.: @DanielaGarcia)', 'text'],
+          ['instagramUrl', 'Link do Instagram', 'url'],
+          ['moeda', 'Moeda (ex.: Kz)', 'text'],
+          ['banner', 'Caminho do banner (ex.: assets/identidade-daniela-garcia.png)', 'text'],
+          ['faixaTopo', 'Texto da faixa superior', 'text', true],
+          ['heroTitulo', 'Título principal', 'text', true],
+          ['heroSubtitulo', 'Subtítulo principal', 'textarea', true],
+          ['textoContactos', 'Texto da secção Contactos', 'textarea', true],
+          ['mensagemGeralWhatsapp', 'Mensagem padrão do WhatsApp', 'textarea', true]
+        ];
+
+        function renderLoja() {
+          const wrap = document.getElementById('lojaFields');
+          wrap.innerHTML = '';
+          lojaConfig.forEach(([key, label, type, full]) => {
+            const lab = document.createElement('label');
+            if (full) lab.className = 'full';
+            lab.textContent = label;
+            const input = document.createElement(type === 'textarea' ? 'textarea' : 'input');
+            if (type !== 'textarea') input.type = type;
+            input.value = state.loja[key] || '';
+            input.addEventListener('input', () => { state.loja[key] = input.value; });
+            lab.appendChild(input);
+            wrap.appendChild(lab);
+          });
+        }
+
+        const coresConfig = [
+          ['destaqueDourado', 'Cor de destaque / dourado'],
+          ['botaoWhatsapp', 'Cor dos botões WhatsApp'],
+          ['fundoCreme', 'Fundo principal (modo claro)'],
+          ['rosaSuave', 'Rosa suave (modo claro)']
+        ];
+
+        function renderCores() {
+          state.cores = state.cores || {};
+          const wrap = document.getElementById('coresFields');
+          wrap.innerHTML = '';
+          coresConfig.forEach(([key, label]) => {
+            const lab = document.createElement('label');
+            lab.textContent = label;
+            const input = document.createElement('input');
+            input.type = 'color';
+            input.value = state.cores[key] || '#a57a43';
+            input.addEventListener('input', () => { state.cores[key] = input.value; });
+            lab.appendChild(input);
+            wrap.appendChild(lab);
+          });
+        }
+
+        function escapeAttr(val) {
+          return String(val ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function renderCategories() {
+          const wrap = document.getElementById('categoriesList');
+          wrap.innerHTML = '';
+          state.categorias.forEach((cat, idx) => {
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            card.innerHTML = `
+              <div class="cat-row">
+                <label>ID (sem espaços)<input type="text" data-k="id" value="${escapeAttr(cat.id)}"></label>
+                <label>Nome visível<input type="text" data-k="nome" value="${escapeAttr(cat.nome)}"></label>
+                <button class="btn btn-danger btn-sm" type="button" data-remove="${idx}">Remover</button>
+              </div>
+            `;
+            card.querySelectorAll('input').forEach(inp => {
+              inp.addEventListener('input', () => {
+                state.categorias[idx][inp.dataset.k] = inp.value.trim();
+              });
+            });
+            card.querySelector('[data-remove]').addEventListener('click', () => {
+              if (confirm('Remover a categoria "' + cat.nome + '"?')) {
+                state.categorias.splice(idx, 1);
+                renderCategories();
+                renderProducts();
+              }
+            });
+            wrap.appendChild(card);
+          });
+        }
+
+        function renderProducts() {
+          const wrap = document.getElementById('productsList');
+          document.getElementById('productCount').textContent = state.produtos.length;
+          wrap.innerHTML = '';
+          state.produtos.forEach((p, idx) => {
+            const card = document.createElement('div');
+            card.className = 'item-card';
+            const catOptions = state.categorias.map(c =>
+              `<option value="${escapeAttr(c.id)}"${p.categoria === c.id ? ' selected' : ''}>${escapeAttr(c.nome)}</option>`
+            ).join('');
+            const fitOptions = [
+              ['cover', 'Preencher (cover)'],
+              ['top', 'Alinhar ao topo (top)'],
+              ['contain', 'Mostrar inteira (contain)']
+            ].map(([v, t]) => `<option value="${v}"${p.ajusteFoto === v ? ' selected' : ''}>${t}</option>`).join('');
+
+            card.innerHTML = `
+              <div class="product-head">
+                <div class="product-title-group">
+                  <img class="thumb" src="${escapeAttr(p.imagem)}" alt="" onerror="this.style.visibility='hidden'">
+                  <div>
+                    <strong>${escapeAttr(p.nome || 'Novo produto')}</strong>
+                    <div style="font-size:0.8rem;color:var(--ink-soft)">${escapeAttr(p.marca || '')}</div>
+                  </div>
+                </div>
+                <div class="actions">
+                  <button class="btn btn-sm" type="button" data-up="${idx}" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                  <button class="btn btn-sm" type="button" data-down="${idx}" ${idx === state.produtos.length - 1 ? 'disabled' : ''}>↓</button>
+                  <button class="btn btn-danger btn-sm" type="button" data-del="${idx}">Remover</button>
+                </div>
+              </div>
+              <div class="grid-3">
+                <label>Nome do produto<input type="text" data-k="nome" value="${escapeAttr(p.nome)}"></label>
+                <label>Marca<input type="text" data-k="marca" value="${escapeAttr(p.marca)}"></label>
+                <label>Detalhe / tamanho<input type="text" data-k="detalhe" value="${escapeAttr(p.detalhe)}"></label>
+                <label>Categoria<select data-k="categoria">${catOptions}</select></label>
+                <label>Preço em ${escapeAttr(state.loja.moeda || 'Kz')} (vazio = Sob consulta)<input type="number" min="0" step="100" data-k="preco" value="${p.preco === null || p.preco === undefined ? '' : escapeAttr(p.preco)}"></label>
+                <label>Etiqueta extra (ex.: Novidade)<input type="text" data-k="etiqueta" value="${escapeAttr(p.etiqueta || '')}"></label>
+                <label class="full">Imagem (dentro de assets/)<input type="text" data-k="imagem" value="${escapeAttr(p.imagem)}"></label>
+                <label>Enquadramento da foto<select data-k="ajusteFoto">${fitOptions}</select></label>
+                <label class="check-row"><input type="checkbox" data-k="disponivel" ${p.disponivel !== false ? 'checked' : ''}> Produto disponível em stock</label>
+                <label class="full">Descrição curta<textarea data-k="descricao">${escapeAttr(p.descricao)}</textarea></label>
+              </div>
+            `;
+
+            card.querySelectorAll('[data-k]').forEach(el => {
+              el.addEventListener('input', () => {
+                const k = el.dataset.k;
+                if (k === 'disponivel') {
+                  p.disponivel = el.checked;
+                } else if (k === 'preco') {
+                  p.preco = el.value.trim() === '' ? null : Number(el.value);
+                } else {
+                  p[k] = el.value;
+                }
+                if (k === 'imagem') {
+                  const img = card.querySelector('.thumb');
+                  img.style.visibility = 'visible';
+                  img.src = el.value;
+                }
+                if (k === 'nome') {
+                  card.querySelector('strong').textContent = el.value || 'Novo produto';
+                }
+              });
+            });
+
+            card.querySelector('[data-up]').addEventListener('click', () => {
+              [state.produtos[idx - 1], state.produtos[idx]] = [state.produtos[idx], state.produtos[idx - 1]];
+              renderProducts();
+            });
+            card.querySelector('[data-down]').addEventListener('click', () => {
+              [state.produtos[idx], state.produtos[idx + 1]] = [state.produtos[idx + 1], state.produtos[idx]];
+              renderProducts();
+            });
+            card.querySelector('[data-del]').addEventListener('click', () => {
+              if (confirm('Remover "' + (p.nome || 'este produto') + '"?')) {
+                state.produtos.splice(idx, 1);
+                renderProducts();
+              }
+            });
+
+            wrap.appendChild(card);
+          });
+        }
+
+        document.getElementById('addCategoryBtn').addEventListener('click', () => {
+          state.categorias.push({ id: 'nova-categoria-' + (state.categorias.length + 1), nome: 'Nova Categoria' });
+          renderCategories();
+          renderProducts();
+        });
+
+        document.getElementById('addProductBtn').addEventListener('click', () => {
+          state.produtos.unshift({
+            id: 'produto-' + Date.now(),
+            categoria: state.categorias[0] ? state.categorias[0].id : 'perfumes',
+            nome: 'Novo Produto',
+            marca: '',
+            detalhe: '',
+            descricao: 'Descreva aqui o produto de forma simples.',
+            preco: null,
+            imagem: 'assets/',
+            ajusteFoto: 'cover',
+            disponivel: true,
+            etiqueta: 'Novidade'
+          });
+          renderProducts();
+          toast('Novo produto adicionado no topo!');
+        });
+
+        // Trocar senha do Admin (gera novo sal + hash SHA-256)
+        document.getElementById('changePassBtn').addEventListener('click', async () => {
+          const p1 = document.getElementById('newPass1').value;
+          const p2 = document.getElementById('newPass2').value;
+          const status = document.getElementById('passStatus');
+          if (p1.length < 8) {
+            status.textContent = 'A nova senha deve ter pelo menos 8 caracteres.';
+            status.style.color = 'var(--red)';
+            return;
+          }
+          if (p1 !== p2) {
+            status.textContent = 'As duas senhas não coincidem.';
+            status.style.color = 'var(--red)';
+            return;
+          }
+          const sal = randomSaltHex();
+          const hash = await sha256Hex(sal + ':' + p1);
+          const content = `/**\n * CONFIGURAÇÃO DE ACESSO DO ADMINISTRADOR\n * Guarda apenas o sal aleatório e o hash SHA-256 da senha.\n */\nwindow.ADMIN_AUTH = {\n  sal: ${JSON.stringify(sal)},\n  hash: ${JSON.stringify(hash)}\n};\n`;
+          downloadTextFile('admin-acesso.js', content);
+          currentAuth = { sal, hash };
+          try { sessionStorage.setItem(SESSION_KEY, hash); } catch (_) {}
+          document.getElementById('newPass1').value = '';
+          document.getElementById('newPass2').value = '';
+          status.textContent = 'admin-acesso.js descarregado! Substitua na pasta do site.';
+          status.style.color = 'var(--green)';
+          toast('Nova senha gerada em admin-acesso.js!');
+        });
+
+        function generateFileContent() {
+          return `/**\n * DADOS DO SITE — ${state.loja.nome || 'Daniela Garcia Cosméticos'}\n */\n\nwindow.SITE_DATA = ${JSON.stringify(state, null, 2)};\n`;
+        }
+
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+          downloadTextFile('dados.js', generateFileContent());
+          toast('dados.js descarregado! Substitua na pasta do site.');
+        });
+
+        document.getElementById('copyBtn').addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(generateFileContent());
+            toast('Código copiado!');
+          } catch (_) {
+            toast('Não foi possível copiar — use Descarregar.');
+          }
+        });
+
+        renderLoja();
+        renderCores();
+        renderCategories();
+        renderProducts();
+      }
+    })();
+  </script>
+</body>
+</html>
